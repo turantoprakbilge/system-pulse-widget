@@ -16,10 +16,10 @@ public enum MenuBarMode: String, CaseIterable, Identifiable {
 
     public var title: String {
         switch self {
-        case .power: return "⚡ Power"
-        case .cpuRam: return "􀧓 CPU/RAM"
-        case .cpuTemp: return "􀇬 CPU/Temp"
-        case .network: return "􀤆 Network"
+        case .power: return "⚡ Power (W/A)"
+        case .cpuRam: return "💻 CPU / RAM"
+        case .cpuTemp: return "🌡️ CPU / Temp"
+        case .network: return "🌐 Network (↓/↑)"
         case .compact: return "🌟 All-in-One"
         }
     }
@@ -27,7 +27,7 @@ public enum MenuBarMode: String, CaseIterable, Identifiable {
 
 @main
 struct SystemPulseMacApp: App {
-    @State private var monitor = SystemMonitor()
+    private let monitor = SystemMonitor()
 
     var body: some Scene {
         MenuBarExtra {
@@ -199,6 +199,7 @@ private struct PulseMenu: View {
                             .font(.system(size: 9.5, design: .monospaced))
                             .foregroundStyle(proc.cpuPercent > 30 ? .orange : .secondary)
                             .lineLimit(1)
+                            .truncationMode(.tail)
                     }
                     Spacer()
                 }
@@ -214,19 +215,25 @@ private struct PulseMenu: View {
             Divider()
 
             // Footer Controls
-            HStack(spacing: 6) {
-                Text("Bar:")
-                    .font(.system(size: 9.5, weight: .medium))
+            HStack(spacing: 8) {
+                Text("Mode:")
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(.secondary)
+
                 Picker("Menu Bar Mode", selection: $monitor.menuBarMode) {
                     ForEach(MenuBarMode.allCases) { mode in
                         Text(mode.title).tag(mode)
                     }
                 }
                 .labelsHidden()
-                .pickerStyle(.segmented)
+                .pickerStyle(.menu)
+                .frame(width: 145)
 
-                Spacer(minLength: 4)
+                Spacer(minLength: 8)
+
+                Text("Rate:")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(.secondary)
 
                 Picker("Rate", selection: $monitor.refreshInterval) {
                     Text("1s").tag(1)
@@ -235,16 +242,16 @@ private struct PulseMenu: View {
                 }
                 .labelsHidden()
                 .pickerStyle(.segmented)
-                .frame(width: 88)
+                .frame(width: 90)
 
                 Button("Quit") { NSApplication.shared.terminate(nil) }
                     .keyboardShortcut("q")
-                    .controlSize(.mini)
-                    .font(.system(size: 9.5))
+                    .controlSize(.small)
+                    .font(.system(size: 10))
             }
         }
-        .padding(10)
-        .frame(width: 420)
+        .padding(12)
+        .frame(width: 440, alignment: .topLeading)
     }
 
     @ViewBuilder
@@ -296,6 +303,7 @@ private struct PulseMenu: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.tail)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(.horizontal, 8)
