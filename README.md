@@ -1,31 +1,38 @@
 # System Pulse Widget
 
-A lightweight, installation-free Windows 10/11 system monitor. It runs as a clean two-row strip directly above the taskbar.
+## macOS
 
-## Metrics
+`macOS/` contains a native Apple-silicon-optimized menu-bar application for macOS 14+. It does not require administrator rights and features:
 
-- CPU package temperature through Honor BIOS-WMI
-- CPU utilization and current frequency
-- GPU utilization and shared GPU memory
-- RAM utilization and used/total memory
-- Disk activity and transfer rate
-- Network throughput
-- Live battery charge or discharge power
+- **Customizable Menu Bar Modes:** Choose between `Power (W/A)`, `CPU/RAM`, `CPU/Temp`, `Network (↓/↑)`, or `All-in-One Compact`.
+- **Live Sparkline Charts:** Real-time smooth trend graphs for CPU, RAM, GPU, and Network activity.
+- **Top Resource Processes:** Live monitoring of top 4 CPU & Memory consumer applications.
+- **CPU & GPU Telemetry:** Overall load, clock frequencies, P-Core & E-Core breakdown, and unified SoC temperature.
+- **Fan & Cooling Monitor:** Real-time RPM tracking for dual Apple Silicon cooling fans.
+- **Battery Diagnostics:** Live wattage (charge/discharge), amperage, estimated remaining time, battery health percentage, cycle count, and temperature.
+- **Network & Ping:** Anonymized throughput (↓ / ↑) and live ping latency.
+- **Launch at Login:** Built-in auto-start toggle powered by `ServiceManagement`.
 
-All metrics refresh every two seconds. Refreshing pauses while the panel is being dragged to keep movement smooth.
+Install it as a regular macOS app (appears in Applications and Launchpad):
 
-## Run
-
-Double-click `Start-SystemPulse.cmd`, or run:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\SystemPulseTaskbar.ps1
+```zsh
+cd macOS
+./install-app.sh
 ```
 
-## Hardware compatibility
+Or run it from Terminal without installing:
 
-CPU temperature is read from `BiosWmi::GetCpuTemp()` in HONOR BasicService on the Honor MagicBook Pro 14. It may be unavailable on other computers. All other metrics use standard Windows performance counters.
+```zsh
+cd macOS
+./build-and-run.sh
+```
+
+Building requires `macmon` (`brew install macmon`). The installer bundles the MIT-licensed helper inside the app, so the installed `.app` has no runtime dependency on Homebrew.
+
+## Windows
+
+[Pulse](https://github.com/turantoprakbilge/Pulse) is the Windows desktop monitor.
 
 ## License
 
-MIT
+[MIT](LICENSE)
