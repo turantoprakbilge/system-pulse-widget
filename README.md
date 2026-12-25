@@ -1,3 +1,5 @@
+> **Archived:** This standalone macOS prototype has been superseded by the unified Windows & macOS monitor in [**SysDeck (Pulse)**](https://github.com/turantoprakbilge/Pulse).
+
 # System Pulse Widget
 
 ## macOS
